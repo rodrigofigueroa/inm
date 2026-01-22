@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essence - Catálogo de Productos de Belleza</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        figure.in-img, figure.in-img img{
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        :root {
+            --primary-bg: #f5f1ed;
+            --secondary-bg: #e8e0d8;
+            --accent-color: #c4a588;
+            --text-primary: #5a5a5a;
+            --text-secondary: #8a8a8a;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 90vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5rem;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .cta-button {
+            align-self: flex-start;
+            padding: 1rem 2.5rem;
+            background: var(--accent-color);
+            color: var(--white);
+            border: none;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            background: #b39578;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-image {
+            background: url('https://images.unsplash.com/photo-1498843053639-170ff2122f35?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            animation: fadeInRight 1s ease-out;
+        }
+
+        /* Product Grid Section */
+        .product-section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 350px;
+            background: var(--secondary-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Masonry Grid Section */
+        .masonry-section {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            grid-auto-rows: 250px;
+        }
+
+        .masonry-item {
+            background: var(--secondary-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .masonry-item:nth-child(1) { grid-row: span 2; }
+        .masonry-item:nth-child(4) { grid-row: span 2; }
+        .masonry-item:nth-child(7) { grid-row: span 2; }
+
+        .masonry-item:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow);
+        }
+
+        .masonry-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+            padding: 2rem;
+            color: var(--white);
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .masonry-item:hover .masonry-overlay {
+            transform: translateY(0);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background: var(--primary-bg);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            padding: 5rem 5%;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--secondary-bg);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-primary);
+            color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .hero-content {
+                padding: 3rem 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                height: 400px;
+            }
+
+            .product-section,
+            .masonry-section,
+            .features,
+            .newsletter {
+                padding: 3rem 5%;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .masonry-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .masonry-item:nth-child(n) {
+                grid-row: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">ESSENCE</div>
+        <ul class="nav-links">
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#colecciones">Colecciones</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Belleza Natural, Elegancia Atemporal</h1>
+            <p>Descubre nuestra colección cuidadosamente seleccionada de productos de belleza que realzan tu esencia natural.</p>
+            <button class="cta-button">Explorar Catálogo</button>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    <!-- Product Grid Section -->
+    <section class="product-section" id="productos">
+        <h2 class="section-title">Nuestra Colección</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">
+                  <figure class="in-img">
+                    <img src="https://plus.unsplash.com/premium_photo-1671379515272-b32810cfc630?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+                  </figure>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Cuidado Facial</div>
+                    <h3 class="product-name">Serum Iluminador</h3>
+                    <p class="product-description">Fórmula ligera con vitamina C que revitaliza y aporta luminosidad natural a tu piel.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                  <figure class="in-img">
+                    <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?q=80&w=1972&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+                  </figure>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Hidratación</div>
+                    <h3 class="product-name">Crema Nutritiva</h3>
+                    <p class="product-description">Hidratación profunda con extractos botánicos para una piel suave y radiante.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                  <figure class="in-img">
+                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+                  </figure>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Tratamiento</div>
+                    <h3 class="product-name">Mascarilla Detox</h3>
+                    <p class="product-description">Purifica y revitaliza la piel con ingredientes naturales y arcillas minerales.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                  <figure class="in-img">
+                    <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+                  </figure>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Esencial</div>
+                    <h3 class="product-name">Aceite Facial</h3>
+                    <p class="product-description">Mezcla de aceites naturales que nutre y protege la barrera cutánea.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                  <figure class="in-img">
+                    <img src="https://plus.unsplash.com/premium_photo-1679106767239-95b814bf9795?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+                  </figure>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Limpieza</div>
+                    <h3 class="product-name">Gel Purificante</h3>
+                    <p class="product-description">Limpieza suave pero efectiva que respeta el pH natural de la piel.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                  <figure class="in-img">
+                    <img src="https://images.unsplash.com/photo-1601049413574-214d105b26e4?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+                  </figure>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Anti-edad</div>
+                    <h3 class="product-name">Crema Reafirmante</h3>
+                    <p class="product-description">Fórmula avanzada que mejora la elasticidad y reduce líneas de expresión.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masonry Section -->
+    <section class="masonry-section" id="colecciones">
+        <h2 class="section-title">Galería de Inspiración</h2>
+        <div class="masonry-grid">
+            <div class="masonry-item">
+              <figure class="in-img">
+                <img src="https://plus.unsplash.com/premium_photo-1715604348374-eef445b6efb0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+              </figure>
+                <div class="masonry-overlay">
+                    <h3>Ritual Matutino</h3>
+                    <p>Comienza tu día con luminosidad</p>
+                </div>
+            </div>
+            <div class="masonry-item">
+              <figure class="in-img">
+                <img src="https://plus.unsplash.com/premium_photo-1715604347844-e09e8c138c2b?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+              </figure>
+                <div class="masonry-overlay">
+                    <h3>Texturas Naturales</h3>
+                    <p>Ingredientes puros</p>
+                </div>
+            </div>
+            <div class="masonry-item">
+              <figure class="in-img">
+                <img src="https://plus.unsplash.com/premium_photo-1754199038405-be6a48189153?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+              </figure>
+                <div class="masonry-overlay">
+                    <h3>Elegancia Simple</h3>
+                    <p>Diseño minimalista</p>
+                </div>
+            </div>
+            <div class="masonry-item">
+              <figure class="in-img">
+                <img src="https://images.unsplash.com/photo-1685764289919-90136fb41df7?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+              </figure>
+                <div class="masonry-overlay">
+                    <h3>Colección Esencial</h3>
+                    <p>Lo básico perfeccionado</p>
+                </div>
+            </div>
+            <div class="masonry-item">
+              <figure class="in-img">
+                <img src="https://images.unsplash.com/photo-1614859325002-4d658e3845b7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+              </figure>
+                <div class="masonry-overlay">
+                    <h3>Aromas Sutiles</h3>
+                    <p>Fragancias naturales</p>
+                </div>
+            </div>
+            <div class="masonry-item">
+              <figure class="in-img">
+                <img src="https://plus.unsplash.com/premium_photo-1679049599947-d3ef431b86d7?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+              </figure>
+                <div class="masonry-overlay">
+                    <h3>Cuidado Diario</h3>
+                    <p>Rutina perfecta</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="nosotros">
+        <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🌿</div>
+                <h3 class="feature-title">Ingredientes Naturales</h3>
+                <p class="feature-description">Utilizamos solo ingredientes de origen natural, libres de químicos agresivos y derivados sostenibles.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✨</div>
+                <h3 class="feature-title">Calidad Premium</h3>
+                <p class="feature-description">Cada producto está formulado con los más altos estándares de calidad y efectividad.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🐰</div>
+                <h3 class="feature-title">Cruelty Free</h3>
+                <p class="feature-description">Nunca probamos en animales. Nuestros productos son completamente libres de crueldad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter" id="contacto">
+        <h2 class="section-title">Mantente Informada</h2>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">Suscríbete para recibir novedades, consejos de belleza y ofertas exclusivas directamente en tu correo.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+            <input type="email" class="newsletter-input" placeholder="Tu correo electrónico" required>
+            <button type="submit" class="cta-button">Suscribirse</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ESSENCE</h3>
+                <p>Belleza natural para mujeres conscientes.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces</h3>
+                <a href="#productos">Productos</a>
+                <a href="#colecciones">Colecciones</a>
+                <a href="#nosotros">Nosotros</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>info@essence.com</p>
+                <p>+52 55 1234 5678</p>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.7;">&copy; 2026 Essence. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all product cards and masonry items
+        document.querySelectorAll('.product-card, .masonry-item, .feature-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            alert('¡Gracias por suscribirte! Te enviaremos nuestras novedades a ' + input.value);
+            input.value = '';
+        });
+    </script>
+</body>
+</html>
